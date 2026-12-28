@@ -55,6 +55,10 @@ $isEditing = isset($astaff) && is_array($astaff);
                         value="<?= htmlspecialchars($astaff['fld_staff_num'] ?? '') ?>"
                         <?= $isEditing ? 'readonly' : '' ?>
                         required>
+
+                    <div class="invalid-feedback">
+                        Please enter the staff ID.
+                    </div>
                 </div>
 
                 <div class="col-md-6">
@@ -67,6 +71,10 @@ $isEditing = isset($astaff) && is_array($astaff);
                         placeholder="Enter Staff Name"
                         value="<?= htmlspecialchars($astaff['fld_staff_name'] ?? '') ?>"
                         required>
+
+                    <div class="invalid-feedback">
+                        Please enter the staff name.
+                    </div>
                 </div>
 
                 <div class="col-md-6">
@@ -79,6 +87,10 @@ $isEditing = isset($astaff) && is_array($astaff);
                         placeholder="Enter Phone Number"
                         value="<?= htmlspecialchars($astaff['fld_staff_phone'] ?? '') ?>"
                         required>
+
+                    <div class="invalid-feedback">
+                        Please enter the phone number.
+                    </div>
                 </div>
 
                 <div class="col-md-6">
@@ -91,6 +103,10 @@ $isEditing = isset($astaff) && is_array($astaff);
                         placeholder="Enter Email Address"
                         value="<?= htmlspecialchars($astaff['fld_staff_email'] ?? '') ?>"
                         required>
+
+                    <div class="invalid-feedback">
+                        Please enter a valid email address.
+                    </div>
                 </div>
 
             </div>

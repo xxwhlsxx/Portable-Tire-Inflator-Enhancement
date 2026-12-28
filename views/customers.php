@@ -65,6 +65,10 @@ $isEditing = isset($acustomer) && is_array($acustomer);
                         value="<?= htmlspecialchars($acustomer['fld_customer_num'] ?? '') ?>"
                         <?= $isEditing ? 'readonly' : '' ?>
                         required>
+
+                    <div class="invalid-feedback">
+                        Please enter the customer ID.
+                    </div>
                 </div>
 
                 <!-- Customer Name -->
@@ -78,6 +82,10 @@ $isEditing = isset($acustomer) && is_array($acustomer);
                         placeholder="Enter Customer Name"
                         value="<?= htmlspecialchars($acustomer['fld_customer_name'] ?? '') ?>"
                         required>
+
+                    <div class="invalid-feedback">
+                        Please enter the customer name.
+                    </div>
                 </div>
 
                 <!-- Gender -->
@@ -102,6 +110,10 @@ $isEditing = isset($acustomer) && is_array($acustomer);
                         </option>
 
                     </select>
+
+                    <div class="invalid-feedback">
+                        Please select a gender.
+                    </div>
                 </div>
 
                 <!-- Phone Number -->
@@ -115,6 +127,10 @@ $isEditing = isset($acustomer) && is_array($acustomer);
                         placeholder="Enter Phone Number"
                         value="<?= htmlspecialchars($acustomer['fld_customer_phone'] ?? '') ?>"
                         required>
+
+                    <div class="invalid-feedback">
+                        Please enter the phone number.
+                    </div>
                 </div>
 
                 <!-- Registration Date -->
@@ -127,6 +143,10 @@ $isEditing = isset($acustomer) && is_array($acustomer);
                         type="date" class="form-control"
                         value="<?= htmlspecialchars($acustomer['fld_customer_register_date'] ?? '') ?>"
                         required>
+
+                    <div class="invalid-feedback">
+                        Please select a registration date.
+                    </div>
                 </div>
 
             </div>

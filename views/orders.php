@@ -50,6 +50,10 @@ ob_start();
                         class="form-control"
                         value="<?= isset($aorder) ? htmlspecialchars($aorder['fld_order_date']) : date('Y-m-d') ?>"
                         required>
+
+                    <div class="invalid-feedback">
+                        Please select an order date.
+                    </div>
                 </div>
 
                 <!-- Staff Dropdown -->
@@ -73,6 +77,10 @@ ob_start();
                         <?php endforeach; ?>
 
                     </select>
+
+                    <div class="invalid-feedback">
+                        Please select a staff member.
+                    </div>
                 </div>
 
                 <!-- Customer Dropdown -->
@@ -96,6 +104,10 @@ ob_start();
                         <?php endforeach; ?>
 
                     </select>
+
+                    <div class="invalid-feedback">
+                        Please select a customer.
+                    </div>
                 </div>
 
             </div>

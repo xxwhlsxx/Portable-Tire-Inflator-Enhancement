@@ -11,6 +11,17 @@ class OrderDetailController extends Controller {
         $this->detailModel = $this->model("orderdetailmodel");
         $this->orderModel = $this->model("ordermodel");
         $this->productModel = $this->model("productmodel");
+
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+    }
+
+    private function flash($message, $context = 'success') {
+        $_SESSION['flash'] = [
+            'message' => $message,
+            'context' => $context
+        ];
     }
 
     public function index($orderNum = null) {
@@ -26,10 +37,14 @@ class OrderDetailController extends Controller {
 
         $_SESSION['current_order_num'] = $orderNum;
 
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         $this->view("orderdetails", [
             "order" => $order,
             "details" => $this->detailModel->readByOrder($orderNum),
-            "products" => $this->productModel->readAll()
+            "products" => $this->productModel->readAll(),
+            "flash" => $flash
         ]);
     }
 
@@ -40,6 +55,7 @@ class OrderDetailController extends Controller {
 
         $this->detailModel->create($data);
 
+        $this->flash('Order detail created successfully.', 'success');
         $this->index($orderNum);
     }
 
@@ -75,6 +91,7 @@ class OrderDetailController extends Controller {
 
         $this->detailModel->update($data);
 
+        $this->flash('Order detail updated successfully.', 'success');
         $this->index($orderNum);
     }
 
@@ -89,6 +106,7 @@ class OrderDetailController extends Controller {
 
         $this->detailModel->delete($id);
 
+        $this->flash('Order detail deleted successfully.', 'danger');
         $this->index($orderNum);
     }
 }

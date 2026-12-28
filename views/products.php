@@ -1,4 +1,3 @@
-
 <?php
 ob_start();
 
@@ -47,9 +46,12 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
 
         <hr>
 
-        <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>productcontroller/<?= $isEditing ? 'update' : 'save' ?>"
+            method="post"
+            class="needs-validation"
+            novalidate>
 
-            <?php if (isset($aproduct)): ?>
+            <?php if ($isEditing): ?>
                 <input type="hidden" name="original_product_num"
                     value="<?= htmlspecialchars($aproduct['fld_product_num']) ?>">
             <?php endif; ?>
@@ -67,6 +69,10 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                         placeholder="Enter Product ID"
                         value="<?= htmlspecialchars($aproduct['fld_product_num'] ?? '') ?>"
                         required>
+
+                    <div class="invalid-feedback">
+                        Please enter a Product ID.
+                    </div>
                 </div>
 
                 <!-- Product Name -->
@@ -80,6 +86,10 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                         placeholder="Enter Product Name"
                         value="<?= htmlspecialchars($aproduct['fld_product_name'] ?? '') ?>"
                         required>
+
+                    <div class="invalid-feedback">
+                        Please enter a Product Name.
+                    </div>
                 </div>
 
                 <!-- Price -->
@@ -93,6 +103,10 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                         placeholder="Enter Price"
                         value="<?= htmlspecialchars($aproduct['fld_product_price'] ?? '') ?>"
                         required min="0" step="0.01">
+
+                    <div class="invalid-feedback">
+                        Please enter a valid price (RM 0 or above).
+                    </div>
                 </div>
 
                 <!-- Brand -->
@@ -114,6 +128,10 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                         <?php endforeach; ?>
 
                     </select>
+
+                    <div class="invalid-feedback">
+                        Please select a brand.
+                    </div>
                 </div>
 
                 <!-- Condition -->
@@ -135,6 +153,10 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                         <?php endforeach; ?>
 
                     </select>
+
+                    <div class="invalid-feedback">
+                        Please select a condition.
+                    </div>
                 </div>
 
                 <!-- Manufacturing Year -->
@@ -147,7 +169,11 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                         type="number" class="form-control"
                         placeholder="Enter Year"
                         value="<?= htmlspecialchars($aproduct['fld_product_year'] ?? '') ?>"
-                        required min="2000" max="2099">
+                        required min="1900" max="2100">
+
+                    <div class="invalid-feedback">
+                        Please enter a year between 1900 and 2100.
+                    </div>
                 </div>
 
                 <!-- Quantity -->
@@ -161,6 +187,10 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                         placeholder="Enter Quantity"
                         value="<?= htmlspecialchars($aproduct['fld_product_quantity'] ?? '') ?>"
                         required min="0">
+
+                    <div class="invalid-feedback">
+                        Please enter a valid quantity (0 or above).
+                    </div>
                 </div>
 
                 <!-- Product Image -->
@@ -180,15 +210,16 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
             <hr class="mt-4 mb-3">
 
             <div>
-                <button type="submit" name="<?= isset($aproduct) ? 'update' : 'create' ?>"
+                <button type="submit"
+                    name="<?= $isEditing ? 'update' : 'create' ?>"
                     class="btn btn-primary">
 
                     <i class="bi bi-save me-1"></i>
-                    <?= isset($aproduct) ? 'Update' : 'Create' ?>
+                    <?= $isEditing ? 'Update' : 'Create' ?>
 
                 </button>
 
-                <?php if (isset($aproduct)): ?>
+                <?php if ($isEditing): ?>
 
                     <a href="<?= BASE_URL ?>productcontroller/index"
                         class="btn btn-secondary">

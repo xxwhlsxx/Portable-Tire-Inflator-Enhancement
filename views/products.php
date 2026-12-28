@@ -1,3 +1,4 @@
+
 <?php
 ob_start();
 
@@ -312,7 +313,6 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                                     </a>
 
                                     <!-- Image Button -->
-                                    <!-- Image Button -->
                                     <a href="#"
                                         class="btn btn-sm btn-info text-white"
                                         title="View Image"
@@ -430,6 +430,56 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+
+<!-- Bootstrap Toast Notification -->
+<?php if (!empty($flash)): ?>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+        <div id="productToast"
+             class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0"
+             role="alert"
+             aria-live="assertive"
+             aria-atomic="true">
+
+            <div class="d-flex">
+
+                <div class="toast-body">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <?= htmlspecialchars($flash['message']) ?>
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast"
+                        aria-label="Close"></button>
+
+            </div>
+        </div>
+
+    </div>
+
+<?php endif; ?>
+
+<!-- JavaScript for Bootstrap Toast -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const toastEl = document.getElementById('productToast');
+
+    if (toastEl) {
+
+        const toast = new bootstrap.Toast(toastEl, {
+            autohide: true,
+            delay: 4000
+        });
+
+        toast.show();
+    }
+
+});
+</script>
+
 <?php
 $content = ob_get_clean();
 require_once 'layout.php';

@@ -1,5 +1,6 @@
-
 # Database credentials
 testdb.php
 core/database.php
-/core/turnstile_config.php
+
+# Cloudflare Turnstile secret key
+core/turnstile_config.php

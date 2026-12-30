@@ -32,12 +32,12 @@ $isEditing = isset($astaff) && is_array($astaff);
 
         <hr>
 
-        <form action="<?= BASE_URL ?>staffcontroller/<?= isset($astaff) ? 'update' : 'save' ?>"
+        <form action="<?= BASE_URL ?>staffcontroller/<?= $isEditing ? 'update' : 'save' ?>"
               method="post"
               class="needs-validation"
               novalidate>
 
-            <?php if (isset($astaff)): ?>
+            <?php if ($isEditing): ?>
                 <input type="hidden" name="original_staff_num"
                     value="<?= htmlspecialchars($astaff['fld_staff_num']) ?>">
             <?php endif; ?>
@@ -109,17 +109,61 @@ $isEditing = isset($astaff) && is_array($astaff);
                     </div>
                 </div>
 
+                <!-- Password Field -->
+                <div class="col-md-6">
+                    <label for="staff_password" class="form-label">
+                        Password <?= $isEditing ? '' : '<span class="text-danger">*</span>' ?>
+                    </label>
+
+                    <input name="staff_password" id="staff_password" type="password"
+                        class="form-control"
+                        placeholder="<?= $isEditing ? 'Leave blank to keep current password' : 'Enter Password' ?>"
+                        <?= $isEditing ? '' : 'required' ?>>
+
+                    <div class="invalid-feedback">
+                        Please enter the password.
+                    </div>
+                </div>
+
+                <!-- Staff Role Field -->
+                <div class="col-md-6">
+                    <label for="staff_role" class="form-label">
+                        Staff Role <span class="text-danger">*</span>
+                    </label>
+
+                    <select name="staff_role" id="staff_role"
+                        class="form-select" required>
+
+                        <option value="">Select Staff Role</option>
+
+                        <option value="Admin"
+                            <?= ($astaff['fld_staff_role'] ?? '') === 'Admin' ? 'selected' : '' ?>>
+                            Admin
+                        </option>
+
+                        <option value="Normal Staff"
+                            <?= ($astaff['fld_staff_role'] ?? '') === 'Normal Staff' ? 'selected' : '' ?>>
+                            Normal Staff
+                        </option>
+
+                    </select>
+
+                    <div class="invalid-feedback">
+                        Please select a staff role.
+                    </div>
+                </div>
+
             </div>
 
             <hr class="mt-4 mb-3">
 
             <div>
                 <button type="submit"
-                    name="<?= isset($astaff) ? 'update' : 'create' ?>"
+                    name="<?= $isEditing ? 'update' : 'create' ?>"
                     class="btn btn-primary">
 
                     <i class="bi bi-save me-1"></i>
-                    <?= isset($astaff) ? 'Update' : 'Create' ?>
+                    <?= $isEditing ? 'Update' : 'Create' ?>
                 </button>
 
                 <?php if ($isEditing): ?>
@@ -174,6 +218,7 @@ $isEditing = isset($astaff) && is_array($astaff);
                         <th>Name</th>
                         <th>Phone Number</th>
                         <th>Email Address</th>
+                        <th>Staff Role</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -189,6 +234,7 @@ $isEditing = isset($astaff) && is_array($astaff);
                                 <td><?= htmlspecialchars($staff['fld_staff_name']) ?></td>
                                 <td><?= htmlspecialchars($staff['fld_staff_phone']) ?></td>
                                 <td><?= htmlspecialchars($staff['fld_staff_email']) ?></td>
+                                <td><?= htmlspecialchars($staff['fld_staff_role'] ?? 'Not assigned') ?></td>
 
                                 <td>
                                     <a href="<?= BASE_URL ?>staffcontroller/edit/<?= urlencode($staff['fld_staff_num']) ?>"
@@ -209,7 +255,7 @@ $isEditing = isset($astaff) && is_array($astaff);
                     <?php else: ?>
 
                         <tr>
-                            <td colspan="5" class="text-center text-muted">
+                            <td colspan="6" class="text-center text-muted">
                                 No staff found.
                             </td>
                         </tr>

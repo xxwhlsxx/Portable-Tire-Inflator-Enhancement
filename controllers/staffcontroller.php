@@ -13,7 +13,7 @@ class StaffController extends Controller {
         }
     }
 
-    // Set a one-shot flash message
+    // Flash message
     private function flash($message, $context = 'success') {
         $_SESSION['flash'] = [
             'message' => $message,
@@ -21,10 +21,10 @@ class StaffController extends Controller {
         ];
     }
 
+    // Display staff list
     public function index() {
         $records = $this->model->readAll();
 
-        // Retrieve and clear flash message
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);
 
@@ -34,20 +34,33 @@ class StaffController extends Controller {
         ]);
     }
 
+    // Create staff
     public function save() {
+
+        if (empty($_POST['staff_password']) ||
+            empty($_POST['staff_role'])) {
+
+            $this->flash('Password and role are required.', 'danger');
+            header("Location: " . BASE_URL . "staffcontroller");
+            exit;
+        }
+
         $data = $_POST;
+
         $this->model->create($data);
 
         $this->flash('Staff created successfully.', 'success');
 
-        $this->index();
+        header("Location: " . BASE_URL . "staffcontroller");
+        exit;
     }
 
+    // Edit staff
     public function edit($id) {
         $astaff = $this->model->readById($id);
 
         if (!$astaff) {
-            exit;
+            exit("Staff not found.");
         }
 
         $this->view("staffs", [
@@ -56,27 +69,39 @@ class StaffController extends Controller {
         ]);
     }
 
+    // Update staff
     public function update() {
+
+        if (empty($_POST['staff_role'])) {
+            $this->flash('Please select a staff role.', 'danger');
+            header("Location: " . BASE_URL . "staffcontroller");
+            exit;
+        }
+
         $data = $_POST;
+
         $this->model->update($data);
 
         $this->flash('Staff updated successfully.', 'success');
 
-        $this->index();
+        header("Location: " . BASE_URL . "staffcontroller");
+        exit;
     }
 
+    // Delete staff
     public function delete($id) {
         $astaff = $this->model->readById($id);
 
         if (!$astaff) {
-            exit;
+            exit("Staff not found.");
         }
 
         $this->model->delete($id);
 
         $this->flash('Staff deleted successfully.', 'danger');
 
-        $this->index();
+        header("Location: " . BASE_URL . "staffcontroller");
+        exit;
     }
 
 }

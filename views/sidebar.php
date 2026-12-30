@@ -1,4 +1,10 @@
 
+<?php
+$staffName = $_SESSION['staff_name'] ?? 'Staff';
+$staffEmail = $_SESSION['staff_email'] ?? '';
+$staffRole = $_SESSION['staff_role'] ?? '';
+?>
+
 <div class="offcanvas-lg offcanvas-start text-white d-flex flex-column flex-shrink-0"
      tabindex="-1"
      id="mySidebar"
@@ -132,11 +138,19 @@
             </div>
 
             <div class="flex-grow-1 overflow-hidden">
-                
+
+                <div class="fw-bold text-white text-truncate">
+                    <?= htmlspecialchars($staffName) ?>
+                </div>
 
                 <small class="text-secondary text-truncate d-block">
-                    user@gmail.com
+                    <?= htmlspecialchars($staffEmail) ?>
                 </small>
+
+                <small class="text-warning">
+                    <?= htmlspecialchars($staffRole) ?>
+                </small>
+
             </div>
 
         </div>
@@ -144,7 +158,7 @@
         <hr class="border-secondary">
 
         <!-- Logout Button -->
-        <a href="http://localhost/"
+        <a href="<?= BASE_URL ?>logincontroller/logout"
            class="btn btn-outline-warning w-100 text-start">
             <i class="bi bi-box-arrow-right me-2"></i>
             Logout

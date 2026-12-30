@@ -2,4 +2,4 @@
 # Database credentials
 testdb.php
 core/database.php
-core/turnstile_config.php
+/core/turnstile_config.php

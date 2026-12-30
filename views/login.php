@@ -1,4 +1,3 @@
-
 <?php
 $error = $error ?? null;
 ?>
@@ -13,21 +12,18 @@ $error = $error ?? null;
     <title>Staff Login | Portable Tire Inflator</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+        rel="stylesheet">
 
     <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
-
         body {
             min-height: 100vh;
-           
+
             background:
-                linear-gradient(
-                    rgba(23, 25, 28, 0.45),
-                    rgba(23, 25, 28, 0.45)
-                ),
+                linear-gradient(rgba(23, 25, 28, 0.45),
+                    rgba(23, 25, 28, 0.45)),
                 url("<?= BASE_URL ?>images/loginbackground.jpg");
 
             background-position: center;
@@ -50,7 +46,7 @@ $error = $error ?? null;
             overflow: hidden;
             box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
             transform: translateX(-480px);
-            
+
         }
 
         .login-header {
@@ -75,12 +71,12 @@ $error = $error ?? null;
         .login-body {
             padding: 30px;
             background: white;
-            
+
         }
 
         .form-control {
             padding: 12px;
-            
+
         }
 
         .btn-login {
@@ -95,8 +91,9 @@ $error = $error ?? null;
             background: #ea580c;
             color: white;
         }
-
     </style>
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 </head>
 
@@ -149,9 +146,9 @@ $error = $error ?? null;
 
 
             <form action="<?= BASE_URL ?>logincontroller/authenticate"
-                  method="POST"
-                  class="needs-validation"
-                  novalidate>
+                method="POST"
+                class="needs-validation"
+                novalidate>
 
 
                 <!-- Staff ID -->
@@ -162,11 +159,11 @@ $error = $error ?? null;
                     </label>
 
                     <input type="text"
-                           class="form-control"
-                           id="staff_num"
-                           name="staff_num"
-                           placeholder="Enter your Staff ID"
-                           required>
+                        class="form-control"
+                        id="staff_num"
+                        name="staff_num"
+                        placeholder="Enter your Staff ID"
+                        required>
 
                     <div class="invalid-feedback">
                         Please enter your Staff ID.
@@ -183,11 +180,11 @@ $error = $error ?? null;
                     </label>
 
                     <input type="password"
-                           class="form-control"
-                           id="password"
-                           name="password"
-                           placeholder="Enter your password"
-                           required>
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
 
                     <div class="invalid-feedback">
                         Please enter your password.
@@ -195,7 +192,12 @@ $error = $error ?? null;
 
                 </div>
 
-
+                <!-- Cloudflare Turnstile CAPTCHA -->
+                <div class="mb-4">
+                    <div class="cf-turnstile"
+                        data-sitekey="0x4AAAAAAHJvkeswD2G_0Pz-">
+                    </div>
+                </div>
                 <!-- Login Button -->
                 <button type="submit" class="btn btn-login w-100">
 
@@ -224,7 +226,6 @@ $error = $error ?? null;
 
     <!-- Bootstrap Form Validation -->
     <script>
-
         (() => {
             'use strict';
 
@@ -246,8 +247,8 @@ $error = $error ?? null;
             });
 
         })();
-
     </script>
 
 </body>
+
 </html>

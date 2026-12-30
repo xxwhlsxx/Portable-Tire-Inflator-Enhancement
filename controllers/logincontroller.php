@@ -1,15 +1,19 @@
 
 <?php
+require_once 'core/turnstile_config.php';
 
-class LoginController extends Controller {
+class LoginController extends Controller
+{
 
     private $model;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->model = $this->model("staffmodel");
     }
 
-    public function index() {
+    public function index()
+    {
 
         if (isset($_SESSION['staff_num'])) {
             header("Location: " . BASE_URL);
@@ -22,9 +26,41 @@ class LoginController extends Controller {
         require_once 'views/login.php';
     }
 
-    public function authenticate() {
+    public function authenticate()
+    {
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header("Location: " . BASE_URL . "logincontroller");
+            exit;
+        }
+        // Verify Cloudflare Turnstile CAPTCHA
+        $turnstileResponse = $_POST['cf-turnstile-response'] ?? '';
+
+        if (empty($turnstileResponse)) {
+            $_SESSION['login_error'] = "Please complete the CAPTCHA verification.";
+            header("Location: " . BASE_URL . "logincontroller");
+            exit;
+        }
+
+        $verifyData = [
+            'secret' => TURNSTILE_SECRET_KEY,
+            'response' => $turnstileResponse,
+            'remoteip' => $_SERVER['REMOTE_ADDR'] ?? ''
+        ];
+
+        $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($verifyData));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+        $verifyResult = curl_exec($ch);
+        curl_close($ch);
+
+        $captchaResult = json_decode($verifyResult, true);
+
+        if (empty($captchaResult['success'])) {
+            $_SESSION['login_error'] = "CAPTCHA verification failed. Please try again.";
             header("Location: " . BASE_URL . "logincontroller");
             exit;
         }
@@ -57,7 +93,8 @@ class LoginController extends Controller {
         exit;
     }
 
-    public function logout() {
+    public function logout()
+    {
 
         $_SESSION = [];
 

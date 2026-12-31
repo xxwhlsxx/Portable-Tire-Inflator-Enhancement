@@ -4,7 +4,6 @@ require_once 'core/turnstile_config.php';
 
 class LoginController extends Controller
 {
-
     private $model;
 
     public function __construct()
@@ -14,9 +13,14 @@ class LoginController extends Controller
 
     public function index()
     {
-
         if (isset($_SESSION['staff_num'])) {
-            header("Location: " . BASE_URL);
+
+            if ($_SESSION['staff_role'] === 'Admin') {
+                header("Location: " . BASE_URL);
+            } else {
+                header("Location: " . BASE_URL . "productcontroller");
+            }
+
             exit;
         }
 
@@ -28,11 +32,11 @@ class LoginController extends Controller
 
     public function authenticate()
     {
-
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header("Location: " . BASE_URL . "logincontroller");
             exit;
         }
+
         // Verify Cloudflare Turnstile CAPTCHA
         $turnstileResponse = $_POST['cf-turnstile-response'] ?? '';
 
@@ -89,13 +93,18 @@ class LoginController extends Controller
         $_SESSION['staff_email'] = $staff['fld_staff_email'];
         $_SESSION['staff_role'] = $staff['fld_staff_role'];
 
-        header("Location: " . BASE_URL);
+        // Redirect based on staff role
+        if ($staff['fld_staff_role'] === 'Admin') {
+            header("Location: " . BASE_URL);
+        } else {
+            header("Location: " . BASE_URL . "productcontroller");
+        }
+
         exit;
     }
 
     public function logout()
     {
-
         $_SESSION = [];
 
         if (ini_get("session.use_cookies")) {

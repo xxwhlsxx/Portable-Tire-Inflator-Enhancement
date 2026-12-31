@@ -21,8 +21,25 @@ class StaffController extends Controller {
         ];
     }
 
-    // Display staff list
+    // Allow Admin only
+    private function requireAdmin() {
+
+        if (!isset($_SESSION['staff_role']) ||
+            $_SESSION['staff_role'] !== 'Admin') {
+
+            http_response_code(403);
+
+            exit(
+                'Access denied. Only Admin can access the Staffs section.'
+            );
+        }
+    }
+
+    // Display staff list (Admin only)
     public function index() {
+
+        $this->requireAdmin();
+
         $records = $this->model->readAll();
 
         $flash = $_SESSION['flash'] ?? null;
@@ -34,8 +51,10 @@ class StaffController extends Controller {
         ]);
     }
 
-    // Create staff
+    // Create staff (Admin only)
     public function save() {
+
+        $this->requireAdmin();
 
         if (empty($_POST['staff_password']) ||
             empty($_POST['staff_role'])) {
@@ -55,11 +74,15 @@ class StaffController extends Controller {
         exit;
     }
 
-    // Edit staff
+    // Edit staff (Admin only)
     public function edit($id) {
+
+        $this->requireAdmin();
+
         $astaff = $this->model->readById($id);
 
         if (!$astaff) {
+            http_response_code(404);
             exit("Staff not found.");
         }
 
@@ -69,8 +92,10 @@ class StaffController extends Controller {
         ]);
     }
 
-    // Update staff
+    // Update staff (Admin only)
     public function update() {
+
+        $this->requireAdmin();
 
         if (empty($_POST['staff_role'])) {
             $this->flash('Please select a staff role.', 'danger');
@@ -88,11 +113,15 @@ class StaffController extends Controller {
         exit;
     }
 
-    // Delete staff
+    // Delete staff (Admin only)
     public function delete($id) {
+
+        $this->requireAdmin();
+
         $astaff = $this->model->readById($id);
 
         if (!$astaff) {
+            http_response_code(404);
             exit("Staff not found.");
         }
 

@@ -2,6 +2,11 @@
 <?php
 session_start();
 
+// Prevent browser cache from showing authenticated pages after logout
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
+header("Expires: 0");
+
 require_once 'core/controller.php';
 require_once 'core/database.php';
 require_once 'core/identifier.php';
@@ -18,17 +23,26 @@ $controllerName = !empty($url[0]) ? $url[0] : 'homecontroller';
 $method = isset($url[1]) ? $url[1] : 'index';
 $params = array_slice($url, 2);
 
-// Public routes that do not require login
+// Public routes
 $publicRoutes = [
     'logincontroller'
 ];
 
 // Check authentication
-if (!in_array($controllerName, $publicRoutes) &&
+if (!in_array($controllerName, $publicRoutes, true) &&
     !isset($_SESSION['staff_num'])) {
 
     header("Location: " . BASE_URL . "logincontroller");
     exit;
+}
+
+// Dashboard access: Admin only
+// The homepage (views/home.php) is treated as the Dashboard.
+if (empty($url[0]) &&
+    ($_SESSION['staff_role'] ?? '') !== 'Admin') {
+
+    http_response_code(403);
+    exit('Access denied. Only Admin can access the Dashboard.');
 }
 
 // Load controller

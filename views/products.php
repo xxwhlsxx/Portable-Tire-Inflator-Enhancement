@@ -5,6 +5,9 @@ ob_start();
 $products = $products ?? [];
 $isEditing = isset($aproduct) && is_array($aproduct);
 
+$isAdmin = isset($_SESSION['staff_role']) &&
+           $_SESSION['staff_role'] === 'Admin';
+
 $brands = ['VoltX', 'AirMoto', 'TurboPress', 'DrivePulse', 'RoadGuard'];
 $conditions = ['New', 'Used', 'Refurbished'];
 
@@ -21,6 +24,8 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
         </p>
     </div>
 </div>
+
+<?php if ($isAdmin): ?>
 
 <!-- Product Form -->
 <div class="card shadow-sm mb-4">
@@ -59,7 +64,6 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
 
             <div class="row g-3">
 
-                <!-- Product ID -->
                 <div class="col-md-3">
                     <label for="product_num" class="form-label">
                         Product ID <span class="text-danger">*</span>
@@ -76,7 +80,6 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                     </div>
                 </div>
 
-                <!-- Product Name -->
                 <div class="col-md-3">
                     <label for="product_name" class="form-label">
                         Product Name <span class="text-danger">*</span>
@@ -93,7 +96,6 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                     </div>
                 </div>
 
-                <!-- Price -->
                 <div class="col-md-3">
                     <label for="product_price" class="form-label">
                         Price (RM) <span class="text-danger">*</span>
@@ -110,7 +112,6 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                     </div>
                 </div>
 
-                <!-- Brand -->
                 <div class="col-md-3">
                     <label for="product_brand" class="form-label">
                         Brand <span class="text-danger">*</span>
@@ -135,7 +136,6 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                     </div>
                 </div>
 
-                <!-- Condition -->
                 <div class="col-md-3">
                     <label for="product_condition" class="form-label">
                         Condition <span class="text-danger">*</span>
@@ -160,7 +160,6 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                     </div>
                 </div>
 
-                <!-- Manufacturing Year -->
                 <div class="col-md-3">
                     <label for="product_year" class="form-label">
                         Manufacturing Year <span class="text-danger">*</span>
@@ -177,7 +176,6 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                     </div>
                 </div>
 
-                <!-- Quantity -->
                 <div class="col-md-3">
                     <label for="product_quantity" class="form-label">
                         Quantity <span class="text-danger">*</span>
@@ -194,7 +192,6 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                     </div>
                 </div>
 
-                <!-- Product Image -->
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">
                         Image
@@ -241,6 +238,8 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
         </form>
     </div>
 </div>
+
+<?php endif; ?>
 
 <!-- Product List -->
 <div class="card shadow-sm">
@@ -305,14 +304,16 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
 
                                 <td>
 
-                                    <!-- Edit Button -->
-                                    <a href="<?= BASE_URL ?>productcontroller/edit/<?= urlencode($product['fld_product_num']) ?>"
-                                        class="btn btn-sm btn-warning"
-                                        title="Edit">
-                                        <i class="bi bi-pencil"></i>
-                                    </a>
+                                    <?php if ($isAdmin): ?>
 
-                                    <!-- Image Button -->
+                                        <a href="<?= BASE_URL ?>productcontroller/edit/<?= urlencode($product['fld_product_num']) ?>"
+                                            class="btn btn-sm btn-warning"
+                                            title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+
+                                    <?php endif; ?>
+
                                     <a href="#"
                                         class="btn btn-sm btn-info text-white"
                                         title="View Image"
@@ -323,13 +324,16 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                                         <i class="bi bi-image"></i>
                                     </a>
 
-                                    <!-- Delete Button -->
-                                    <a href="<?= BASE_URL ?>productcontroller/delete/<?= urlencode($product['fld_product_num']) ?>"
-                                        class="btn btn-sm btn-danger"
-                                        title="Delete"
-                                        onclick="return confirm('Are you sure to delete?');">
-                                        <i class="bi bi-trash"></i>
-                                    </a>
+                                    <?php if ($isAdmin): ?>
+
+                                        <a href="<?= BASE_URL ?>productcontroller/delete/<?= urlencode($product['fld_product_num']) ?>"
+                                            class="btn btn-sm btn-danger"
+                                            title="Delete"
+                                            onclick="return confirm('Are you sure to delete?');">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+
+                                    <?php endif; ?>
 
                                 </td>
                             </tr>
@@ -461,7 +465,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <?php endif; ?>
 
-<!-- JavaScript for Bootstrap Toast -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 

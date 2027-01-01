@@ -211,7 +211,7 @@ $isEditing = isset($acustomer) && is_array($acustomer);
         <hr>
 
         <div class="table-responsive">
-            <table class="table table-striped table-hover">
+           <table id="customersTable" class="table table-striped table-hover">
 
                 <thead class="table-dark">
                     <tr>

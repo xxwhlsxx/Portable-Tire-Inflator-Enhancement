@@ -267,7 +267,7 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
         <hr>
 
         <div class="table-responsive">
-            <table class="table table-striped table-hover">
+            <table id="productsTable" class="table table-striped table-hover">
 
                 <thead class="table-dark">
                     <tr>
@@ -482,6 +482,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
+
+
 
 <?php
 $content = ob_get_clean();

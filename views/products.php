@@ -54,6 +54,7 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
 
         <form action="<?= BASE_URL ?>productcontroller/<?= $isEditing ? 'update' : 'save' ?>"
             method="post"
+            enctype="multipart/form-data"
             class="needs-validation"
             novalidate>
 
@@ -192,15 +193,31 @@ $selectedCondition = $aproduct['fld_product_condition'] ?? '';
                     </div>
                 </div>
 
+                <!-- Product Image Upload -->
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">
-                        Image
+                        Product Image
                     </label>
 
                     <input name="product_image" id="product_image"
-                        type="text" class="form-control"
-                        placeholder="Enter image filename"
-                        value="<?= htmlspecialchars($aproduct['fld_product_image'] ?? '') ?>">
+                        type="file" class="form-control"
+                        accept="image/jpeg,image/png,image/gif,image/webp">
+
+                    <div class="form-text">
+                        Allowed formats: JPG, PNG, GIF and WEBP.
+                    </div>
+
+                    <?php if ($isEditing && !empty($aproduct['fld_product_image'])): ?>
+                        <div class="mt-2">
+                            <small class="text-muted">Current image:</small>
+                            <br>
+
+                            <img src="<?= BASE_URL ?>images/<?= htmlspecialchars($aproduct['fld_product_image']) ?>"
+                                alt="Current product image"
+                                class="img-thumbnail mt-1"
+                                style="max-width: 120px;">
+                        </div>
+                    <?php endif; ?>
                 </div>
 
             </div>
@@ -482,8 +499,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
-
-
 
 <?php
 $content = ob_get_clean();

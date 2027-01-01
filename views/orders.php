@@ -154,7 +154,7 @@ ob_start();
         <hr>
 
         <div class="table-responsive">
-            <table class="table table-striped table-hover">
+            <table id="ordersTable" class="table table-striped table-hover">
 
                 <thead class="table-dark">
                     <tr>

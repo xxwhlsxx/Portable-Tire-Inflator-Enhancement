@@ -143,6 +143,36 @@ $(document).ready(function() {
         });
     }
 
+    // Orders DataTable
+    if ($('#ordersTable').length) {
+        $('#ordersTable').DataTable({
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50],
+            searching: true,
+            ordering: true,
+            paging: true,
+            info: true,
+            layout: {
+                topStart: 'pageLength',
+                topEnd: {
+                    search: {
+                        placeholder: 'Search orders...'
+                    }
+                },
+                bottomStart: 'info',
+                bottomEnd: 'paging',
+                top2Start: {
+                    buttons: [{
+                        extend: 'excelHtml5',
+                        text: '<i class="bi bi-file-earmark-excel"></i> Export to Excel',
+                        className: 'btn btn-success btn-sm',
+                        title: 'Portable Tire Inflator Orders'
+                    }]
+                }
+            }
+        });
+    }
+
 });
 </script>
 

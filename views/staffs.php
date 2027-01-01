@@ -210,8 +210,7 @@ $isEditing = isset($astaff) && is_array($astaff);
         <hr>
 
         <div class="table-responsive">
-            <table class="table table-striped table-hover">
-
+           <table id="staffsTable" class="table table-striped table-hover">
                 <thead class="table-dark">
                     <tr>
                         <th>Staff ID</th>

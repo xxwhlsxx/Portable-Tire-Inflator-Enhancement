@@ -55,29 +55,22 @@ $(document).ready(function() {
 
     // Products DataTable
     if ($('#productsTable').length) {
-
         $('#productsTable').DataTable({
-
             pageLength: 10,
             lengthMenu: [5, 10, 25, 50],
             searching: true,
             ordering: true,
             paging: true,
             info: true,
-
             layout: {
                 topStart: 'pageLength',
-
                 topEnd: {
                     search: {
                         placeholder: 'Search products...'
                     }
                 },
-
                 bottomStart: 'info',
-
                 bottomEnd: 'paging',
-
                 top2Start: {
                     buttons: [{
                         extend: 'excelHtml5',
@@ -87,36 +80,27 @@ $(document).ready(function() {
                     }]
                 }
             }
-
         });
-
     }
 
     // Customers DataTable
     if ($('#customersTable').length) {
-
         $('#customersTable').DataTable({
-
             pageLength: 10,
             lengthMenu: [5, 10, 25, 50],
             searching: true,
             ordering: true,
             paging: true,
             info: true,
-
             layout: {
                 topStart: 'pageLength',
-
                 topEnd: {
                     search: {
                         placeholder: 'Search customers...'
                     }
                 },
-
                 bottomStart: 'info',
-
                 bottomEnd: 'paging',
-
                 top2Start: {
                     buttons: [{
                         extend: 'excelHtml5',
@@ -126,9 +110,37 @@ $(document).ready(function() {
                     }]
                 }
             }
-
         });
+    }
 
+    // Staffs DataTable
+    if ($('#staffsTable').length) {
+        $('#staffsTable').DataTable({
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50],
+            searching: true,
+            ordering: true,
+            paging: true,
+            info: true,
+            layout: {
+                topStart: 'pageLength',
+                topEnd: {
+                    search: {
+                        placeholder: 'Search staffs...'
+                    }
+                },
+                bottomStart: 'info',
+                bottomEnd: 'paging',
+                top2Start: {
+                    buttons: [{
+                        extend: 'excelHtml5',
+                        text: '<i class="bi bi-file-earmark-excel"></i> Export to Excel',
+                        className: 'btn btn-success btn-sm',
+                        title: 'Portable Tire Inflator Staffs'
+                    }]
+                }
+            }
+        });
     }
 
 });

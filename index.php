@@ -37,8 +37,7 @@ if (!in_array($controllerName, $publicRoutes, true) &&
 }
 
 // Dashboard access: Admin only
-// The homepage (views/home.php) is treated as the Dashboard.
-if (empty($url[0]) &&
+if ($controllerName === 'homecontroller' &&
     ($_SESSION['staff_role'] ?? '') !== 'Admin') {
 
     http_response_code(403);
@@ -46,31 +45,23 @@ if (empty($url[0]) &&
 }
 
 // Load controller
-if (!empty($url[0])) {
+$controllerFile = "controllers/$controllerName.php";
 
-    $controllerFile = "controllers/$controllerName.php";
+if (file_exists($controllerFile)) {
 
-    if (file_exists($controllerFile)) {
+    require_once $controllerFile;
 
-        require_once $controllerFile;
+    $controller = new $controllerName();
 
-        $controller = new $controllerName();
-
-        if (method_exists($controller, $method)) {
-            call_user_func_array([$controller, $method], $params);
-        } else {
-            http_response_code(404);
-            echo "Method not found!";
-        }
-
+    if (method_exists($controller, $method)) {
+        call_user_func_array([$controller, $method], $params);
     } else {
         http_response_code(404);
-        echo "Controller not found!";
+        echo "Method not found!";
     }
 
 } else {
-
-    require_once 'views/home.php';
-    exit;
+    http_response_code(404);
+    echo "Controller not found!";
 }
 ?>

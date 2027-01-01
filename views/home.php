@@ -1,6 +1,10 @@
 
 <?php
 ob_start();
+
+$bestSellingProducts = $bestSellingProducts ?? [];
+$staffPerformance = $staffPerformance ?? [];
+$aiAnalysis = $aiAnalysis ?? 'AI analysis has not been generated yet.';
 ?>
 
 <!-- Automotive Hero Section -->
@@ -213,6 +217,182 @@ ob_start();
 </div>
 
 
+<!-- Gemini AI Business Analysis -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header text-white p-3"
+         style="background:#222529;">
+
+        <div class="d-flex align-items-center">
+
+            <i class="bi bi-stars fs-3 me-3"
+               style="color:#f97316;"></i>
+
+            <div>
+                <h5 class="fw-bold mb-0">
+                    Gemini AI Business Analysis
+                </h5>
+
+                <small class="text-white-50">
+                    Analysis based on actual business database records
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-body p-4">
+
+        <!-- Analysis 1: Best-Selling Products -->
+        <h5 class="fw-bold mb-3">
+            <i class="bi bi-trophy me-2 text-warning"></i>
+            1. Best-Selling Products
+        </h5>
+
+        <div class="table-responsive mb-4">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th class="text-end">Quantity Sold</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <?php if (!empty($bestSellingProducts)): ?>
+
+                        <?php foreach ($bestSellingProducts as $product): ?>
+
+                            <tr>
+                                <td>
+                                    <?= htmlspecialchars($product['fld_product_num']) ?>
+                                </td>
+
+                                <td>
+                                    <?= htmlspecialchars($product['fld_product_name']) ?>
+                                </td>
+
+                                <td class="text-end fw-semibold">
+                                    <?= number_format((int)$product['total_quantity_sold']) ?>
+                                </td>
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    <?php else: ?>
+
+                        <tr>
+                            <td colspan="3"
+                                class="text-center text-muted">
+                                No product records found.
+                            </td>
+                        </tr>
+
+                    <?php endif; ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Analysis 2: Staff Performance -->
+        <h5 class="fw-bold mb-3">
+            <i class="bi bi-people me-2 text-primary"></i>
+            2. Staff Order Processing Performance
+        </h5>
+
+        <div class="table-responsive mb-4">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Staff ID</th>
+                        <th>Staff Name</th>
+                        <th class="text-end">Orders Handled</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <?php if (!empty($staffPerformance)): ?>
+
+                        <?php foreach ($staffPerformance as $staff): ?>
+
+                            <tr>
+                                <td>
+                                    <?= htmlspecialchars($staff['fld_staff_num']) ?>
+                                </td>
+
+                                <td>
+                                    <?= htmlspecialchars($staff['fld_staff_name']) ?>
+                                </td>
+
+                                <td class="text-end fw-semibold">
+                                    <?= number_format((int)$staff['total_orders_handled']) ?>
+                                </td>
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    <?php else: ?>
+
+                        <tr>
+                            <td colspan="3"
+                                class="text-center text-muted">
+                                No staff records found.
+                            </td>
+                        </tr>
+
+                    <?php endif; ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Gemini AI Generated Insights -->
+        <div class="rounded-3 p-4"
+             style="background:#fff7ed; border-left:4px solid #f97316;">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-robot me-2"></i>
+                AI-Generated Insights
+            </h5>
+
+            <div style="white-space:pre-line; line-height:1.8;">
+                <?= nl2br(htmlspecialchars($aiAnalysis)) ?>
+            </div>
+
+        </div>
+
+
+        <!-- Refresh AI Analysis -->
+        <div class="text-end mt-3">
+
+            <a href="<?= BASE_URL ?>homecontroller/refreshAnalysis"
+               class="btn btn-outline-warning">
+
+                <i class="bi bi-arrow-clockwise me-2"></i>
+                Refresh AI Analysis
+
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+
 <!-- Automotive Information Section -->
 <div class="card border-0 shadow-sm mb-3"
      style="background:#222529; border-radius:12px;">
@@ -222,6 +402,7 @@ ob_start();
         <div class="row align-items-center">
 
             <div class="col-md-8">
+
                 <h5 class="fw-bold mb-2">
                     <i class="bi bi-speedometer2 me-2"
                        style="color:#f97316;"></i>
@@ -233,14 +414,17 @@ ob_start();
                     tyre inflation solutions for everyday driving,
                     road trips and emergency situations.
                 </p>
+
             </div>
 
             <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
                 <a href="<?= BASE_URL ?>productcontroller/index"
                    class="btn btn-sm text-white px-4"
                    style="background:#f97316;">
                     Browse Inventory
                 </a>
+
             </div>
 
         </div>
@@ -251,5 +435,5 @@ ob_start();
 
 <?php
 $content = ob_get_clean();
-require_once 'layout.php';
+require_once __DIR__ . '/layout.php';
 ?>

@@ -1,6 +1,7 @@
-<?php require_once 'header.php'; ?>
 
-<?php require_once 'sidebar.php'; ?>
+<?php require_once __DIR__ . '/header.php'; ?>
+
+<?php require_once __DIR__ . '/sidebar.php'; ?>
 
             <div class="col bg-light min-vh-100 d-flex flex-column">
                 <!-- Mobile Header with Burger -->
@@ -34,7 +35,7 @@
                         </span>
                     </div>
                 </div>
-                 
+
                 <!-- Main Content Area -->
                 <div class="p-4 flex-grow-1">
                     <?= $content ?? '' ?>
@@ -42,4 +43,4 @@
 
             </div>
 
-<?php require_once 'footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

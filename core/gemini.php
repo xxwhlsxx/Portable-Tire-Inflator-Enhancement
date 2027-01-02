@@ -24,27 +24,36 @@ class Gemini {
         $prompt = "
 You are a business data analyst for a portable tire inflator business.
 
-Analyse the following actual database results.
+Analyse the actual database information below.
 
 DATABASE DATA:
 " . json_encode($data, JSON_PRETTY_PRINT) . "
 
 INSTRUCTIONS:
-1. Analyse best-selling products using total_quantity_sold.
-2. Analyse staff performance using total_orders_handled.
-3. Identify important patterns and observations.
-4. Do not invent statistics, figures, products or staff.
-5. Do not change supplied numerical values.
-6. Do not rank staff with equal order counts as better than others.
-7. Mention products or staff with zero activity.
-8. Use only the supplied database information.
-9. Write in clear, simple business English.
-10. Use these headings:
-BEST-SELLING PRODUCTS
-STAFF PERFORMANCE
-BUSINESS INSIGHTS
+1. Identify the best-selling product using total_quantity_sold.
+2. Analyse staff workload using total_orders_handled.
+3. Identify important business observations.
+4. Mention products or staff with zero activity when applicable.
+5. Never invent statistics, figures, names or explanations.
+6. Never change the supplied numerical values.
+7. Do not claim that staff with equal order counts perform better than others.
+8. Do not assume reasons for the recorded results.
+9. Use simple, concise business English.
+10. Each insight must be no longer than two short sentences.
+11. Return exactly THREE insights.
 
-If the data is insufficient, explain the limitation.
+USE THIS EXACT FORMAT:
+
+PRODUCT HIGHLIGHT:
+[One short observation about product performance.]
+
+STAFF OVERVIEW:
+[One short observation about staff order processing.]
+
+BUSINESS ATTENTION:
+[One important observation or limitation supported by the data.]
+
+Do not include an introduction, conclusion, lengthy explanation or additional headings.
 ";
 
         $url = "https://generativelanguage.googleapis.com/v1beta/models/"
@@ -59,8 +68,8 @@ If the data is insufficient, explain the limitation.
                 ]
             ],
             'generationConfig' => [
-                'temperature' => 0.3,
-                'maxOutputTokens' => 1500
+                'temperature' => 0.2,
+                'maxOutputTokens' => 500
             ]
         ];
 
@@ -100,7 +109,9 @@ If the data is insufficient, explain the limitation.
                     return "Gemini returned an empty or unexpected response.";
                 }
 
-                return $result['candidates'][0]['content']['parts'][0]['text'];
+                return trim(
+                    $result['candidates'][0]['content']['parts'][0]['text']
+                );
             }
 
             // Retry only temporary server errors.

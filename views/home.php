@@ -5,11 +5,65 @@ ob_start();
 $bestSellingProducts = $bestSellingProducts ?? [];
 $staffPerformance = $staffPerformance ?? [];
 $aiAnalysis = $aiAnalysis ?? 'AI analysis has not been generated yet.';
+
+// Calculate dashboard statistics from actual database results
+$totalProducts = count($bestSellingProducts);
+$totalUnitsSold = 0;
+$topProductQuantity = 0;
+$totalStaff = count($staffPerformance);
+$totalOrdersHandled = 0;
+
+foreach ($bestSellingProducts as $product) {
+    $quantity = (int)($product['total_quantity_sold'] ?? 0);
+    $totalUnitsSold += $quantity;
+    $topProductQuantity = max($topProductQuantity, $quantity);
+}
+
+foreach ($staffPerformance as $staff) {
+    $totalOrdersHandled += (int)($staff['total_orders_handled'] ?? 0);
+}
+
+// Separate Gemini's response into three short insights
+$insightCards = [];
+
+$insightSections = [
+    'PRODUCT HIGHLIGHT' => [
+        'title' => 'Product Highlight',
+        'icon' => 'bi-trophy',
+        'color' => '#f97316'
+    ],
+    'STAFF OVERVIEW' => [
+        'title' => 'Staff Overview',
+        'icon' => 'bi-people',
+        'color' => '#60a5fa'
+    ],
+    'BUSINESS ATTENTION' => [
+        'title' => 'Business Attention',
+        'icon' => 'bi-lightbulb',
+        'color' => '#fbbf24'
+    ]
+];
+
+foreach ($insightSections as $heading => $details) {
+
+    $pattern = '/' . preg_quote($heading, '/') .
+               ':\s*(.*?)(?=(?:PRODUCT HIGHLIGHT|STAFF OVERVIEW|BUSINESS ATTENTION):|$)/si';
+
+    if (preg_match($pattern, $aiAnalysis, $matches)) {
+
+        $insightCards[] = [
+            'title' => $details['title'],
+            'icon' => $details['icon'],
+            'color' => $details['color'],
+            'text' => trim($matches[1])
+        ];
+    }
+}
 ?>
 
 <!-- Automotive Hero Section -->
 <div class="card border-0 shadow-lg overflow-hidden mb-4"
-     style="background: #17191c; border-radius: 16px;">
+     style="background:#17191c; border-radius:16px;">
 
     <div class="row g-0 align-items-center">
 
@@ -102,7 +156,6 @@ $aiAnalysis = $aiAnalysis ?? 'AI analysis has not been generated yet.';
         </div>
     </div>
 
-
     <!-- Customers -->
     <div class="col-md-6 col-xl-4">
         <div class="card border-0 shadow-sm h-100">
@@ -129,7 +182,6 @@ $aiAnalysis = $aiAnalysis ?? 'AI analysis has not been generated yet.';
             </div>
         </div>
     </div>
-
 
     <!-- Staff -->
     <div class="col-md-6 col-xl-4">
@@ -158,7 +210,6 @@ $aiAnalysis = $aiAnalysis ?? 'AI analysis has not been generated yet.';
         </div>
     </div>
 
-
     <!-- Orders -->
     <div class="col-md-6 col-xl-4">
         <div class="card border-0 shadow-sm h-100">
@@ -185,7 +236,6 @@ $aiAnalysis = $aiAnalysis ?? 'AI analysis has not been generated yet.';
             </div>
         </div>
     </div>
-
 
     <!-- Invoices -->
     <div class="col-md-6 col-xl-4">
@@ -217,179 +267,480 @@ $aiAnalysis = $aiAnalysis ?? 'AI analysis has not been generated yet.';
 </div>
 
 
-<!-- Gemini AI Business Analysis -->
-<div class="card border-0 shadow-sm mb-4">
+<!-- ========================================= -->
+<!-- AUTOMOTIVE ANALYTICS DASHBOARD -->
+<!-- ========================================= -->
 
-    <div class="card-header text-white p-3"
-         style="background:#222529;">
+<div class="card border-0 shadow-lg mb-4 overflow-hidden"
+     style="background:#17191c; border-radius:16px;">
 
-        <div class="d-flex align-items-center">
+    <!-- Dashboard Header -->
+    <div class="p-4 p-lg-5"
+         style="background:linear-gradient(120deg,#222529,#17191c);">
 
-            <i class="bi bi-stars fs-3 me-3"
-               style="color:#f97316;"></i>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
 
             <div>
-                <h5 class="fw-bold mb-0">
-                    Gemini AI Business Analysis
-                </h5>
+                <span class="badge rounded-pill px-3 py-2 mb-3"
+                      style="background:#f97316;">
+                    <i class="bi bi-activity me-1"></i>
+                    BUSINESS INTELLIGENCE
+                </span>
 
-                <small class="text-white-50">
-                    Analysis based on actual business database records
-                </small>
+                <h3 class="text-white fw-bold mb-2">
+                    Automotive Analytics
+                </h3>
+
+                <p class="text-white-50 mb-0">
+                    Business performance overview powered by Gemini AI.
+                </p>
+            </div>
+
+            <div class="text-white-50">
+                <i class="bi bi-speedometer2"
+                   style="font-size:55px; color:#f97316;"></i>
             </div>
 
         </div>
 
     </div>
 
-    <div class="card-body p-4">
 
-        <!-- Analysis 1: Best-Selling Products -->
-        <h5 class="fw-bold mb-3">
-            <i class="bi bi-trophy me-2 text-warning"></i>
-            1. Best-Selling Products
-        </h5>
+    <!-- KPI Statistics -->
+    <div class="px-4 px-lg-5 pb-4">
 
-        <div class="table-responsive mb-4">
+        <div class="row g-3">
 
-            <table class="table table-hover align-middle">
+            <!-- Total Products -->
+            <div class="col-6 col-xl-3">
+                <div class="rounded-3 p-3 h-100"
+                     style="background:#262a2f; border-bottom:3px solid #f97316;">
 
-                <thead class="table-light">
-                    <tr>
-                        <th>Product ID</th>
-                        <th>Product Name</th>
-                        <th class="text-end">Quantity Sold</th>
-                    </tr>
-                </thead>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-white-50 small">Total Products</span>
+                        <i class="bi bi-box-seam" style="color:#f97316;"></i>
+                    </div>
 
-                <tbody>
+                    <h2 class="text-white fw-bold mb-0">
+                        <?= number_format($totalProducts) ?>
+                    </h2>
+
+                    <small class="text-white-50">Product records</small>
+
+                </div>
+            </div>
+
+            <!-- Units Sold -->
+            <div class="col-6 col-xl-3">
+                <div class="rounded-3 p-3 h-100"
+                     style="background:#262a2f; border-bottom:3px solid #f97316;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-white-50 small">Units Sold</span>
+                        <i class="bi bi-cart-check" style="color:#f97316;"></i>
+                    </div>
+
+                    <h2 class="text-white fw-bold mb-0">
+                        <?= number_format($totalUnitsSold) ?>
+                    </h2>
+
+                    <small class="text-white-50">Recorded quantities</small>
+
+                </div>
+            </div>
+
+            <!-- Total Staff -->
+            <div class="col-6 col-xl-3">
+                <div class="rounded-3 p-3 h-100"
+                     style="background:#262a2f; border-bottom:3px solid #f97316;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-white-50 small">Total Staff</span>
+                        <i class="bi bi-people" style="color:#f97316;"></i>
+                    </div>
+
+                    <h2 class="text-white fw-bold mb-0">
+                        <?= number_format($totalStaff) ?>
+                    </h2>
+
+                    <small class="text-white-50">Staff records</small>
+
+                </div>
+            </div>
+
+            <!-- Orders Handled -->
+            <div class="col-6 col-xl-3">
+                <div class="rounded-3 p-3 h-100"
+                     style="background:#262a2f; border-bottom:3px solid #f97316;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-white-50 small">Orders Handled</span>
+                        <i class="bi bi-clipboard-check" style="color:#f97316;"></i>
+                    </div>
+
+                    <h2 class="text-white fw-bold mb-0">
+                        <?= number_format($totalOrdersHandled) ?>
+                    </h2>
+
+                    <small class="text-white-50">Recorded orders</small>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Analytics Content -->
+    <div class="px-4 px-lg-5 pb-5">
+
+        <div class="row g-4">
+
+            <!-- Best-Selling Products -->
+            <div class="col-12 col-xl-7">
+
+                <div class="rounded-3 p-3 p-lg-4 h-100"
+                     style="background:#262a2f;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                        <div>
+                            <h5 class="text-white fw-bold mb-1">
+                                <i class="bi bi-trophy me-2" style="color:#f97316;"></i>
+                                Best-Selling Products
+                            </h5>
+
+                            <small class="text-white-50">
+                                Product performance by quantity sold
+                            </small>
+                        </div>
+
+                        <span class="badge rounded-pill"
+                              style="background:#49301f; color:#fb923c;">
+                            PRODUCT
+                        </span>
+
+                    </div>
 
                     <?php if (!empty($bestSellingProducts)): ?>
 
-                        <?php foreach ($bestSellingProducts as $product): ?>
+                        <div class="table-responsive">
 
-                            <tr>
-                                <td>
-                                    <?= htmlspecialchars($product['fld_product_num']) ?>
-                                </td>
+                            <table class="table table-dark table-borderless align-middle mb-0"
+                                   style="--bs-table-bg:transparent;">
 
-                                <td>
-                                    <?= htmlspecialchars($product['fld_product_name']) ?>
-                                </td>
+                                <thead>
+                                    <tr style="border-bottom:1px solid #41464d;">
+                                        <th class="text-white-50 small">PRODUCT</th>
+                                        <th class="text-end text-white-50 small">SOLD</th>
+                                    </tr>
+                                </thead>
 
-                                <td class="text-end fw-semibold">
-                                    <?= number_format((int)$product['total_quantity_sold']) ?>
-                                </td>
-                            </tr>
+                                <tbody>
 
-                        <?php endforeach; ?>
+                                    <?php foreach ($bestSellingProducts as $index => $product): ?>
+
+                                        <?php
+                                        $quantity = (int)($product['total_quantity_sold'] ?? 0);
+
+                                        $barWidth = $topProductQuantity > 0
+                                            ? ($quantity / $topProductQuantity) * 100
+                                            : 0;
+                                        ?>
+
+                                        <tr>
+                                            <td style="min-width:180px;">
+
+                                                <div class="d-flex align-items-center gap-2 mb-2">
+
+                                                    <span class="badge rounded-2"
+                                                          style="background:#3a3e43; color:#f97316;">
+                                                        <?= $index + 1 ?>
+                                                    </span>
+
+                                                    <div>
+                                                        <div class="text-white fw-semibold small">
+                                                            <?= htmlspecialchars($product['fld_product_name']) ?>
+                                                        </div>
+
+                                                        <small class="text-white-50">
+                                                            <?= htmlspecialchars($product['fld_product_num']) ?>
+                                                        </small>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="progress"
+                                                     style="height:6px; background:#41464d;">
+
+                                                    <div class="progress-bar"
+                                                         role="progressbar"
+                                                         style="width:<?= $barWidth ?>%; background:#f97316;"
+                                                         aria-valuenow="<?= $quantity ?>"
+                                                         aria-valuemin="0"
+                                                         aria-valuemax="<?= $topProductQuantity ?>">
+                                                    </div>
+
+                                                </div>
+
+                                            </td>
+
+                                            <td class="text-end">
+                                                <span class="fw-bold" style="color:#fb923c;">
+                                                    <?= number_format($quantity) ?>
+                                                </span>
+                                            </td>
+
+                                        </tr>
+
+                                    <?php endforeach; ?>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
 
                     <?php else: ?>
 
-                        <tr>
-                            <td colspan="3"
-                                class="text-center text-muted">
-                                No product records found.
-                            </td>
-                        </tr>
+                        <p class="text-white-50 text-center py-4 mb-0">
+                            No product records found.
+                        </p>
 
                     <?php endif; ?>
 
-                </tbody>
+                </div>
 
-            </table>
-
-        </div>
+            </div>
 
 
-        <!-- Analysis 2: Staff Performance -->
-        <h5 class="fw-bold mb-3">
-            <i class="bi bi-people me-2 text-primary"></i>
-            2. Staff Order Processing Performance
-        </h5>
+            <!-- Staff Performance -->
+            <div class="col-12 col-xl-5">
 
-        <div class="table-responsive mb-4">
+                <div class="rounded-3 p-3 p-lg-4 h-100"
+                     style="background:#262a2f;">
 
-            <table class="table table-hover align-middle">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
 
-                <thead class="table-light">
-                    <tr>
-                        <th>Staff ID</th>
-                        <th>Staff Name</th>
-                        <th class="text-end">Orders Handled</th>
-                    </tr>
-                </thead>
+                        <div>
+                            <h5 class="text-white fw-bold mb-1">
+                                <i class="bi bi-people me-2" style="color:#f97316;"></i>
+                                Staff Performance
+                            </h5>
 
-                <tbody>
+                            <small class="text-white-50">
+                                Orders processed by staff
+                            </small>
+                        </div>
+
+                        <span class="badge rounded-pill"
+                              style="background:#49301f; color:#fb923c;">
+                            STAFF
+                        </span>
+
+                    </div>
 
                     <?php if (!empty($staffPerformance)): ?>
 
-                        <?php foreach ($staffPerformance as $staff): ?>
+                        <div class="table-responsive">
 
-                            <tr>
-                                <td>
-                                    <?= htmlspecialchars($staff['fld_staff_num']) ?>
-                                </td>
+                            <table class="table table-dark table-borderless align-middle mb-0"
+                                   style="--bs-table-bg:transparent;">
 
-                                <td>
-                                    <?= htmlspecialchars($staff['fld_staff_name']) ?>
-                                </td>
+                                <thead>
+                                    <tr style="border-bottom:1px solid #41464d;">
+                                        <th class="text-white-50 small">STAFF MEMBER</th>
+                                        <th class="text-end text-white-50 small">ORDERS</th>
+                                    </tr>
+                                </thead>
 
-                                <td class="text-end fw-semibold">
-                                    <?= number_format((int)$staff['total_orders_handled']) ?>
-                                </td>
-                            </tr>
+                                <tbody>
 
-                        <?php endforeach; ?>
+                                    <?php foreach ($staffPerformance as $index => $staff): ?>
+
+                                        <tr style="border-bottom:1px solid #34383d;">
+
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+
+                                                    <div class="rounded-circle d-flex justify-content-center align-items-center"
+                                                         style="width:35px; height:35px; background:#49301f; color:#fb923c; flex-shrink:0;">
+                                                        <i class="bi bi-person-fill"></i>
+                                                    </div>
+
+                                                    <div>
+                                                        <div class="text-white fw-semibold small">
+                                                            <?= htmlspecialchars($staff['fld_staff_name']) ?>
+                                                        </div>
+
+                                                        <small class="text-white-50">
+                                                            <?= htmlspecialchars($staff['fld_staff_num']) ?>
+                                                        </small>
+                                                    </div>
+
+                                                </div>
+                                            </td>
+
+                                            <td class="text-end">
+                                                <span class="badge rounded-pill px-3 py-2"
+                                                      style="background:#49301f; color:#fb923c;">
+                                                    <?= number_format((int)$staff['total_orders_handled']) ?>
+                                                </span>
+                                            </td>
+
+                                        </tr>
+
+                                    <?php endforeach; ?>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
 
                     <?php else: ?>
 
-                        <tr>
-                            <td colspan="3"
-                                class="text-center text-muted">
-                                No staff records found.
-                            </td>
-                        </tr>
+                        <p class="text-white-50 text-center py-4 mb-0">
+                            No staff records found.
+                        </p>
 
                     <?php endif; ?>
 
-                </tbody>
+                </div>
 
-            </table>
-
-        </div>
-
-
-        <!-- Gemini AI Generated Insights -->
-        <div class="rounded-3 p-4"
-             style="background:#fff7ed; border-left:4px solid #f97316;">
-
-            <h5 class="fw-bold mb-3">
-                <i class="bi bi-robot me-2"></i>
-                AI-Generated Insights
-            </h5>
-
-            <div style="white-space:pre-line; line-height:1.8;">
-                <?= nl2br(htmlspecialchars($aiAnalysis)) ?>
             </div>
 
         </div>
 
 
-        <!-- Refresh AI Analysis -->
-        <div class="text-end mt-3">
+        <!-- ========================================= -->
+        <!-- GEMINI AI INSIGHTS -->
+        <!-- ========================================= -->
 
-            <a href="<?= BASE_URL ?>homecontroller/refreshAnalysis"
-               class="btn btn-outline-warning">
+        <div class="rounded-3 mt-4 overflow-hidden"
+             style="background:linear-gradient(120deg,#30251e,#262a2f); border:1px solid #59402e;">
 
-                <i class="bi bi-arrow-clockwise me-2"></i>
-                Refresh AI Analysis
+            <div class="p-3 p-lg-4">
 
-            </a>
+                <!-- Header -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="rounded-3 d-flex align-items-center justify-content-center"
+                             style="width:48px; height:48px; background:#49301f; color:#fb923c;">
+
+                            <i class="bi bi-robot fs-3"></i>
+
+                        </div>
+
+                        <div>
+                            <h5 class="text-white fw-bold mb-1">
+                                Gemini AI Insights
+                            </h5>
+
+                            <small class="text-white-50">
+                                Three key observations from your business data
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <span class="badge rounded-pill px-3 py-2"
+                          style="background:#49301f; color:#fb923c;">
+                        <i class="bi bi-stars me-1"></i>
+                        AI POWERED
+                    </span>
+
+                </div>
+
+
+                <!-- Three Insight Cards -->
+                <?php if (count($insightCards) === 3): ?>
+
+                    <div class="row g-3">
+
+                        <?php foreach ($insightCards as $insight): ?>
+
+                            <div class="col-12 col-md-4">
+
+                                <div class="rounded-3 p-3 h-100"
+                                     style="background:#1d2024; border:1px solid #41464d;">
+
+                                    <div class="d-flex align-items-center gap-2 mb-3">
+
+                                        <div class="rounded-2 d-flex align-items-center justify-content-center"
+                                             style="width:38px; height:38px; background:#30251e; color:<?= htmlspecialchars($insight['color']) ?>;">
+
+                                            <i class="bi <?= htmlspecialchars($insight['icon']) ?> fs-5"></i>
+
+                                        </div>
+
+                                        <h6 class="text-white fw-bold mb-0">
+                                            <?= htmlspecialchars($insight['title']) ?>
+                                        </h6>
+
+                                    </div>
+
+                                    <p class="text-white-50 small mb-0"
+                                       style="line-height:1.7;">
+
+                                        <?= htmlspecialchars($insight['text']) ?>
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        <?php endforeach; ?>
+
+                    </div>
+
+                <?php else: ?>
+
+                    <!-- Fallback if Gemini returns an unexpected response -->
+                    <div class="rounded-3 p-3"
+                         style="background:#1d2024;">
+
+                        <p class="text-white-50 small mb-0"
+                           style="line-height:1.8; white-space:pre-line;">
+
+                            <?= htmlspecialchars($aiAnalysis) ?>
+
+                        </p>
+
+                    </div>
+
+                <?php endif; ?>
+
+
+                <!-- Footer and Refresh -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
+
+                    <small class="text-white-50">
+                        <i class="bi bi-database me-1"></i>
+                        Generated using actual database records
+                    </small>
+
+                    <a href="<?= BASE_URL ?>homecontroller/refreshAnalysis"
+                       class="btn text-white px-4"
+                       style="background:#f97316; border:0;">
+
+                        <i class="bi bi-arrow-clockwise me-2"></i>
+                        Refresh AI Analysis
+
+                    </a>
+
+                </div>
+
+            </div>
 
         </div>
 
     </div>
+
 </div>
 
 
